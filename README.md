@@ -1,0 +1,54 @@
+# Bé vui học
+
+Trang web học mà chơi cho bé 2–3 tuổi. Bé tự chơi được, không cần biết đọc: cô giáo hỏi bằng giọng nói, bé chạm vào hình để trả lời.
+
+**Chơi ngay: https://hqt95na.github.io/be-vui-hoc/**
+
+## Các trò chơi
+
+| Trò | Tiếng Việt 🇻🇳 | Tiếng Anh 🇬🇧 |
+|---|---|---|
+| Các loại xe | 12 xe quen thuộc ở Việt Nam, kèm tên tiếng Anh | Cùng 12 xe, hoàn toàn bằng tiếng Anh |
+| Con số | 1–10, đếm từng vật thành tiếng, kèm tiếng Anh | 1–10, hoàn toàn bằng tiếng Anh |
+| Chữ cái | 29 chữ, đọc theo âm mầm non (bờ, cờ…) | A–Z |
+
+Mỗi lượt gồm 3–5 thẻ: làm quen, đọc theo cô, rồi trả lời câu đố. Chạm nhầm thì không bị chê, cô gọi tên hình đó và mời bé thử lại. Hết lượt, cô nhắc bé đi học, đi chơi, ăn cơm, đi tắm hoặc đi ngủ tùy theo giờ trên máy.
+
+## Chạy trên máy
+
+Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài đặt hay build. Font chữ tải từ Google Fonts, không có mạng thì dùng font của máy.
+
+## Cấu trúc
+
+| File | Nội dung |
+|---|---|
+| `js/main.js` | Danh sách trò, menu, màn nhắc theo giờ, các nút |
+| `js/tro-do.js` | Luồng chung: giới thiệu → đố → ăn mừng |
+| `js/game-*.js` | Nội dung từng trò |
+| `js/ngon-ngu.js` | Chuyển tiếng Việt / tiếng Anh |
+| `js/am-thanh.js` | Phát giọng, nhạc nền và tiếng xe (tạo bằng Web Audio) |
+| `js/chung.js` | Phố, chim, pháo giấy, bảng tên |
+| `js/xe.js`, `js/hinh-*.js`, `js/canh.js` | Hình vẽ SVG |
+| `voice.js`, `voice-en.js` | Giọng nói đã đóng gói, sinh ra từ `giong/` |
+
+### Thêm trò mới
+
+1. Viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
+2. Thêm thẻ `<script>` vào `index.html` và một dòng vào danh sách `TRO` trong `js/main.js`.
+3. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.
+
+### Thu giọng
+
+```bash
+OPENAI_API_KEY=... node tao-giong.mjs
+```
+
+Script chỉ thu những câu chưa có trong `giong/`, rồi đóng gói lại hai file `voice*.js`. Muốn thu lại câu nào thì xóa file mp3 của câu đó. Cần Node.js 18 trở lên.
+
+> Model `gpt-4o-mini-tts` ngừng hoạt động ngày 6/1/2027. Giọng đã thu vẫn dùng bình thường, nhưng muốn thu thêm sau ngày đó phải đổi script sang model khác.
+
+## Ghi chú
+
+- Giọng nói trong trò chơi do AI tạo.
+- Trò chơi không thu âm và không gửi câu trả lời của bé đi đâu. Trình duyệt chỉ lưu ngôn ngữ đã chọn và các bộ thẻ chưa học.
+- Ảnh em bé trong `anh/` là ảnh gia đình, xin đừng sử dụng lại.
