@@ -14,9 +14,16 @@ Trang web học mà chơi cho bé 2–3 tuổi. Bé tự chơi được, không 
 
 Mỗi lượt gồm 3–5 thẻ: làm quen, đọc theo cô, rồi trả lời câu đố. Chạm nhầm thì không bị chê, cô gọi tên hình đó và mời bé thử lại. Hết lượt, cô nhắc bé đi học, đi chơi, ăn cơm, đi tắm hoặc đi ngủ tùy theo giờ trên máy.
 
+## Cài lên iPad, chơi không cần mạng
+
+1. Mở link trên bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính**.
+2. Khi còn mạng, mở game từ icon vừa thêm và chờ góc dưới bên trái hiện **"Đã sẵn sàng chơi không cần mạng"** (tải khoảng 20 MB).
+
+Từ đó mất mạng vẫn chơi được. Khi có bản mới, game tự tải ngầm lúc mở có mạng và dùng từ lần mở sau.
+
 ## Chạy trên máy
 
-Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài đặt hay build. Font chữ tải từ Google Fonts, không có mạng thì dùng font của máy.
+Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài đặt hay build.
 
 ## Cấu trúc
 
@@ -29,13 +36,16 @@ Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài
 | `js/am-thanh.js` | Phát giọng, nhạc nền và tiếng xe (tạo bằng Web Audio) |
 | `js/chung.js` | Phố, chim, pháo giấy, bảng tên |
 | `js/xe.js`, `js/hinh-*.js`, `js/canh.js` | Hình vẽ SVG |
+| `sw.js`, `manifest.webmanifest`, `icon/` | Cài như app và chơi không cần mạng |
+| `font/` | Font Baloo 2 (giấy phép OFL) |
 | `voice.js`, `voice-en.js` | Giọng nói đã đóng gói, sinh ra từ `giong/` |
 
 ### Thêm trò mới
 
 1. Viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
 2. Thêm thẻ `<script>` vào `index.html` và một dòng vào danh sách `TRO` trong `js/main.js`.
-3. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.
+3. Thêm các file mới vào danh sách `FILE` trong `sw.js`, nếu không thì trò mới không chơi được khi mất mạng.
+4. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.
 
 ### Thu giọng
 

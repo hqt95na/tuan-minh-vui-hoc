@@ -68,7 +68,7 @@ function veNha() {
 
 $('batdau').addEventListener('click', async () => {
   if (ctx) return;
-  if (!dangTo()) doiTo();
+  if (!laApp && !dangTo()) doiTo();
   await moAmThanh(); tatMoNhac(); choiNhac();
   veNha(); chonNgonNgu(ngonNgu);
 });
@@ -86,6 +86,7 @@ async function chonNgonNgu(ma) {
 $('co').addEventListener('click', e => { const b = e.target.closest('button'); if (b) chonNgonNgu(b.dataset.ma); });
 
 const goc = document.documentElement;
+const laApp = navigator.standalone || matchMedia('(display-mode: standalone)').matches; // mở từ icon thì đã kín màn hình
 const dangTo = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 async function doiTo() { // webkit*: Safari trên iPad đời cũ
   try {
@@ -93,7 +94,7 @@ async function doiTo() { // webkit*: Safari trên iPad đời cũ
       : (goc.requestFullscreen || goc.webkitRequestFullscreen)?.call(goc));
   } catch { /* trình duyệt từ chối thì chơi trong cửa sổ thường */ }
 }
-$('to').hidden = !(goc.requestFullscreen || goc.webkitRequestFullscreen); // iPhone không hỗ trợ
+$('to').hidden = laApp || !(goc.requestFullscreen || goc.webkitRequestFullscreen); // iPhone không hỗ trợ
 $('to').addEventListener('click', doiTo);
 for (const e of ['fullscreenchange', 'webkitfullscreenchange'])
   document.addEventListener(e, () => $('to').setAttribute('aria-pressed', dangTo()));
@@ -108,6 +109,14 @@ function tatMoNhac() { coNhac ? kNhac.connect(nen) : kNhac.disconnect(); }
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
 document.addEventListener('pointerdown', () => { if (ctx && ctx.state !== 'running') ctx.resume(); });
+
+// Chờ trang tải xong mới lưu offline, để không giành mạng với lúc mở game.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', async () => {
+  navigator.storage?.persist?.().catch(() => {});
+  await navigator.serviceWorker.register('sw.js').catch(e => console.error(e));
+  await navigator.serviceWorker.ready;
+  choiOffline = true; veGhiChu();
+});
 
 vePho(); chonNgonNgu(ngonNgu);
 xepThe(TRO_XE, ['xemay', 'xedap', 'xebuyt', 'xecuuhoa']);

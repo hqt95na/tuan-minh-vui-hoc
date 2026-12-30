@@ -20,13 +20,19 @@ const taiGiongAnh = () => giongAnh ??= new Promise((ok, loi) => {
   document.head.append(s);
 });
 
+let choiOffline = false;
+function veGhiChu() {
+  $('ghichu').textContent = ngonNgu === 'en' ? 'AI-generated voice' + (choiOffline ? ' · Ready to play offline' : '')
+    : 'Giọng nói do AI tạo' + (choiOffline ? ' · Đã sẵn sàng chơi không cần mạng' : '');
+}
+
 async function doiNgonNgu(ma) {
   ngonNgu = ma;
   try { localStorage.setItem('ngon-ngu', ma); } catch { /* như trên */ }
   document.documentElement.lang = ma;
   document.querySelectorAll('#co button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ma === ma));
   document.querySelector('#mo h1').textContent = ma === 'en' ? 'Play with Tuấn Minh' : 'Tuấn Minh vui học';
-  $('ghichu').textContent = ma === 'en' ? 'AI-generated voice' : 'Giọng nói do AI tạo';
+  veGhiChu();
   veMenu();
   if (ma === 'en') await taiGiongAnh();
 }
