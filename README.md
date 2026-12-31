@@ -42,7 +42,8 @@ Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài
 | `js/tro-do.js` | Luồng chung: giới thiệu → đố → ăn mừng |
 | `js/game-*.js` | Nội dung từng trò |
 | `js/ngon-ngu.js` | Chuyển tiếng Việt / tiếng Anh |
-| `js/am-thanh.js` | Phát giọng, nhạc nền và tiếng xe (tạo bằng Web Audio) |
+| `js/am-thanh.js` | Phát giọng, nhạc nền, tiếng xe và còi hụ |
+| `js/tieng-xe.js` | Tiếng xe ghi âm thật |
 | `js/chung.js` | Phố, chim, pháo giấy, bảng tên |
 | `js/xe.js`, `js/hinh-*.js`, `js/canh.js` | Hình vẽ SVG |
 | `sw.js`, `manifest.webmanifest`, `icon/` | Cài như app và chơi không cần mạng |
@@ -69,6 +70,24 @@ OPENAI_API_KEY=... node tao-giong.mjs
 Script chỉ thu những câu chưa có trong `giong/`, rồi đóng gói lại hai file `voice*.js`. Muốn thu lại câu nào thì xóa file mp3 của câu đó. Cần Node.js 18 trở lên.
 
 > Model `gpt-4o-mini-tts` ngừng hoạt động ngày 6/1/2027. Giọng đã thu vẫn dùng bình thường, nhưng muốn thu thêm sau ngày đó phải đổi script sang model khác.
+
+### Nguồn tiếng xe
+
+Tiếng xe là bản ghi âm thật, giấy phép CC0, đã cắt ghép và chỉnh độ to. Số là mã trên [Freesound](https://freesound.org).
+
+| Tiếng | Nguồn |
+|---|---|
+| Xe máy | còi 378351, máy 574325 |
+| Ô tô | 871628 |
+| Taxi | 569613 |
+| Xe buýt | còi 635681, cửa hơi 110135 |
+| Xe tải | còi hơi 131930, máy 574325 (làm trầm) |
+| Xe đạp | 188032 |
+| Xích lô | [Bell-ring.flac](https://commons.wikimedia.org/wiki/File:Bell-ring.flac) |
+| Xe rác | 501690 |
+| Xe múc | 595857 (thu tại Việt Nam), máy 574325 (làm trầm) |
+
+Còi xe cứu hỏa, cảnh sát, cứu thương được tạo bằng Web Audio theo dải tần trong Nghị định 109/2009/NĐ-CP (đã hết hiệu lực từ 1/1/2025, chưa đối chiếu với nghị định mới).
 
 ## Ghi chú
 

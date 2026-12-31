@@ -9,9 +9,11 @@ async function moAmThanh() {
   nen = ctx.createDynamicsCompressor(); nen.connect(ctx.destination);
   const kenh = v => { const g = ctx.createGain(); g.gain.value = v; g.connect(nen); return g; };
   kNhac = kenh(mucNhac); kGiong = kenh(1); kKeu = kenh(.45);
+  await Promise.all(Object.keys(TIENG_XE).map(async id => { tiengThu[id] = await giaiBase64(TIENG_XE[id]); }));
 }
-const giaiMa = id => daGiai[id] ??= new Promise((ok, loi) =>
-  ctx.decodeAudioData(Uint8Array.from(atob(VOICE[id]), c => c.charCodeAt(0)).buffer, ok, loi));
+const giaiBase64 = b => new Promise((ok, loi) =>
+  ctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, ok, loi));
+const giaiMa = id => daGiai[id] ??= giaiBase64(VOICE[id]);
 const chinhNhac = (muc, cham) => kNhac.gain.setTargetAtTime(muc, ctx.currentTime, cham);
 function nhacNho(bat) {
   mucNhac = bat ? .1 : .3;
@@ -59,31 +61,26 @@ function on(t, dai, to, tan, ra = kKeu) {
   const s = ctx.createBufferSource(), l = ctx.createBiquadFilter(), g = ctx.createGain();
   s.buffer = b; l.type = 'bandpass'; l.frequency.value = tan; g.gain.value = to; s.connect(l).connect(g).connect(ra); s.start(t);
 }
-const coi = (fs, t, dai, loc) => fs.forEach(f => {
+// Còi hụ theo dải tần và kiểu còi trong Nghị định 109/2009/NĐ-CP, điều 10. moc: [tần số, giây]
+function hu(t, dai, moc, giatCuc) {
   const o = ctx.createOscillator(), l = ctx.createBiquadFilter(), g = ctx.createGain();
-  o.type = 'sawtooth'; o.frequency.value = f; l.type = 'lowpass'; l.frequency.value = loc;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.4, t + .02); g.gain.setValueAtTime(.4, t + dai - .04); g.gain.linearRampToValueAtTime(0, t + dai);
+  o.type = 'sawtooth'; l.type = 'bandpass'; l.frequency.value = 1300; l.Q.value = .6;
+  moc.forEach(([f, luc], i) => i && !giatCuc ? o.frequency.linearRampToValueAtTime(f, t + luc) : o.frequency.setValueAtTime(f, t + luc));
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.6, t + .03); g.gain.setValueAtTime(.6, t + dai - .08); g.gain.linearRampToValueAtTime(0, t + dai);
   o.connect(l).connect(g).connect(kKeu); o.start(t); o.stop(t + dai + .01);
-});
-const KEU = {
-  xemay(t) { coi([540, 675], t, .13, 2600); coi([540, 675], t + .2, .22, 2600); for (let i = 0; i < 16; i++) not(75 + i * 3, t + .5 + i * .05, .07, { to: .6, loai: 'square', loc: 500 }); },
-  xebuyt(t) { coi([233, 294], t, .28, 1300); coi([233, 294], t + .4, .6, 1300); on(t + 1.05, .4, .6, 4500); },
-  xedap(t) { for (const d of [0, .09, .18, .55, .64, .73]) { not(2093, t + d, .7, { to: .3 }); not(3322, t + d, .4, { to: .16 }); } },
-  xecuuhoa(t) { for (let i = 0; i < 3; i++) { not(620, t + i * .5, .3, { truot: 1180, to: .4, loai: 'triangle', len: .03 }); not(1180, t + i * .5 + .22, .3, { truot: 620, to: .4, loai: 'triangle', len: .03 }); } },
-  oto(t) { coi([440, 554], t, .16, 2000); coi([440, 554], t + .26, .3, 2000); },
-  taxi(t) { for (const d of [0, .17, .6, .77]) coi([740, 932], t + d, .11, 3200); },
-  xetai(t) { coi([139, 175, 208], t, .75, 900); for (let i = 0; i < 12; i++) not(58 + i * 2, t + .75 + i * .07, .1, { to: .7, loai: 'square', loc: 380 }); },
-  xecuuthuong(t) { for (let i = 0; i < 4; i++) not(i % 2 ? 660 : 880, t + i * .4, .46, { to: .5, loai: 'triangle', len: .03 }); },
-  xecanhsat(t) { for (let i = 0; i < 7; i++) not(700, t + i * .22, .24, { truot: 1500, to: .4, loai: 'triangle', len: .02 }); },
-  xichlo(t) { for (const d of [0, .22, .75, .97]) { const f = d === 0 || d === .75 ? 1568 : 1245; not(f, t + d, .6, { to: .4 }); not(f * 2.76, t + d, .25, { to: .15 }); } },
-  xerac(t) { for (const d of [0, .38, .76]) { [[523, .8, .35], [1130, .6, .25], [1790, .4, .18], [2710, .2, .12]].forEach(([f, dai, to]) => not(f, t + d, dai, { to, len: .003 })); on(t + d, .05, .8, 3000); } },
-  xemuc(t) {
-    for (let i = 0; i < 20; i++) not(i % 2 ? 62 : 78, t + i * .065, .09, { to: .6, loai: 'square', loc: 420 });
-    not(260, t + .3, .9, { truot: 620, to: .3, loai: 'sawtooth', loc: 1400, len: .1 });
-    not(130, t + 1.3, .3, { truot: 60, to: .8, loai: 'triangle' }); on(t + 1.3, .15, 1, 900);
-  },
+}
+const COI_HU = {
+  // Quy định 120 lần/phút, ở đây hú chậm lại để bé phân biệt được với xe cảnh sát
+  xecuuhoa: t => hu(t, 2, [[580, 0], [1400, .9], [580, 2]]),
+  xecanhsat: t => hu(t, 2, Array.from({ length: 13 }, (_, i) => [i % 2 ? 850 : 500, i / 6])),
+  xecuuthuong: t => hu(t, 2, [[800, 0], [600, .5], [800, 1], [600, 1.5]], true),
 };
-const keu = id => KEU[id](ctx.currentTime + .01);
+const tiengThu = {}; // các xe còn lại dùng bản ghi âm thật trong tieng-xe.js
+function keu(id) {
+  const t = ctx.currentTime + .01;
+  if (COI_HU[id]) return COI_HU[id](t);
+  const s = ctx.createBufferSource(); s.buffer = tiengThu[id]; s.connect(kKeu); s.start(t);
+}
 const vang = () => { const t = ctx.currentTime; [72, 76, 79, 84].forEach((m, i) => not(hz(m), t + i * .09, .5, { loai: 'triangle' })); for (let i = 0; i < 14; i++) on(t + .3 + i * .08 + Math.random() * .04, .06, .7, 1500 + Math.random() * 900); };
 const chip = () => { const t = ctx.currentTime; [0, .14, .28].forEach(d => not(2500, t + d, .1, { truot: 3400, to: .2 })); };
 
