@@ -22,6 +22,24 @@ const CHU = {
   u: ['u', 'đôi ủng'], uw: ['ư', 'sư tử'], v: ['vờ', 'con voi'], x: ['xờ', 'xe đạp'], y: ['y dài', 'cái yếm'],
 };
 
+// Bốn trò hình, màu, con vật, trái cây: [tiếng Việt, tiếng Anh, tiếng kêu]
+const VAT = {
+  hinh_tron: ['hình tròn', 'Circle'], hinh_vuong: ['hình vuông', 'Square'], hinh_tamgiac: ['hình tam giác', 'Triangle'],
+  hinh_traitim: ['hình trái tim', 'Heart'], hinh_chunhat: ['hình chữ nhật', 'Rectangle'], hinh_baudu: ['hình bầu dục', 'Oval'],
+  hinh_ngoisao: ['hình ngôi sao', 'Star'], hinh_thoi: ['hình thoi', 'Diamond'],
+  mau_do: ['màu đỏ', 'Red'], mau_vang: ['màu vàng', 'Yellow'], mau_xanhduong: ['màu xanh dương', 'Blue'], mau_xanhla: ['màu xanh lá', 'Green'],
+  mau_cam: ['màu cam', 'Orange'], mau_tim: ['màu tím', 'Purple'], mau_hong: ['màu hồng', 'Pink'], mau_nau: ['màu nâu', 'Brown'],
+  mau_den: ['màu đen', 'Black'], mau_trang: ['màu trắng', 'White'],
+  vat_cho: ['con chó', 'Dog', 'Gâu gâu!'], vat_meo: ['con mèo', 'Cat', 'Meo meo!'], vat_ga: ['con gà', 'Chicken', 'Cục ta cục tác!'],
+  vat_vit: ['con vịt', 'Duck', 'Cạp cạp!'], vat_bo: ['con bò', 'Cow'], vat_lon: ['con lợn', 'Pig', 'Ụt ịt!'], vat_voi: ['con voi', 'Elephant'],
+  vat_khi: ['con khỉ', 'Monkey'], vat_tho: ['con thỏ', 'Rabbit'], vat_ech: ['con ếch', 'Frog', 'Ộp ộp!'], vat_ca: ['con cá', 'Fish'],
+  vat_sutu: ['con sư tử', 'Lion'],
+  qua_tao: ['quả táo', 'Apple'], qua_chuoi: ['quả chuối', 'Banana'], qua_nho: ['quả nho', 'Grapes'], qua_xoai: ['quả xoài', 'Mango'],
+  qua_cam: ['quả cam', 'Orange'], qua_dautay: ['quả dâu tây', 'Strawberry'], qua_dua: ['quả dứa', 'Pineapple'], qua_bo: ['quả bơ', 'Avocado'],
+  qua_duahau: ['quả dưa hấu', 'Watermelon'], qua_thanhlong: ['quả thanh long', 'Dragon fruit'], qua_dudu: ['quả đu đủ', 'Papaya'],
+  qua_mangcut: ['quả măng cụt', 'Mangosteen'],
+};
+
 const hoa = s => s[0].toUpperCase() + s.slice(1);
 
 const CAU = {
@@ -29,9 +47,17 @@ const CAU = {
   moxe: 'Mình cùng gặp các bạn xe nhé!',
   moso: 'Mình cùng đếm số nhé!',
   mochu: 'Mình cùng làm quen với chữ cái nhé!',
+  mohinh: 'Mình cùng làm quen với các hình nhé!',
+  momau: 'Mình cùng làm quen với các màu sắc nhé!',
+  movat: 'Mình cùng làm quen với các con vật nhé!',
+  moqua: 'Mình cùng làm quen với các loại trái cây nhé!',
   dodi: 'Bây giờ, bé tìm xe giúp cô nhé!',
   timso: 'Bây giờ, bé tìm số giúp cô nhé!',
   timchu: 'Bây giờ, bé tìm chữ giúp cô nhé!',
+  timnao: 'Bây giờ, bé tìm giúp cô nhé!',
+  monghe: 'Mình cùng nghe tiếng các bạn xe nhé!',
+  timnghe: 'Bây giờ, bé nghe tiếng rồi tìm xe nhé!',
+  hoinghe: 'Bé nghe xem, xe nào đang kêu nhỉ?',
   khen1: 'Đúng rồi! Con giỏi quá!',
   khen2: 'Hoan hô! Con tìm đúng rồi!',
   khen3: 'A, đúng rồi! Tuyệt vời!',
@@ -39,6 +65,7 @@ const CAU = {
   xong: 'Hoan hô! Con tìm được hết các bạn xe rồi! Giỏi quá đi!',
   xongso: 'Hoan hô! Con tìm được hết các số rồi! Giỏi quá đi!',
   xongchu: 'Hoan hô! Con tìm được hết các chữ rồi! Giỏi quá đi!',
+  xonghet: 'Hoan hô! Con tìm được hết rồi! Giỏi quá đi!',
   doctheo1: 'Con đọc theo cô nào!',
   doctheo2: 'Con đọc lại cùng cô nhé!',
   docgioi: 'Giỏi lắm!',
@@ -49,11 +76,12 @@ const CAU = {
   nho_tam: 'Đến giờ tắm rồi! Con đi tắm cho thơm tho, sạch sẽ nhé!',
   nho_ngu: 'Tối rồi! Con đi đánh răng rồi đi ngủ nhé! Chúc con ngủ ngon!',
 };
+const nhinAnh = anh => `Look! ${/^[AEIOU]/.test(anh) ? 'An' : 'A'} ${anh.toLowerCase()}!`;
 for (const [id, [ten, anh]] of Object.entries(XE)) {
   CAU[`ten_${id}`] = `Đây là ${ten}!`;
   CAU[`hoi_${id}`] = `${hoa(ten)} đâu nhỉ? Bé chạm vào ${ten} nào!`;
   CAU[`en_${id}`] = anh;
-  CAU[`enc_${id}`] = `Look! ${/^[AEIOU]/.test(anh) ? 'An' : 'A'} ${anh.toLowerCase()}!`;
+  CAU[`enc_${id}`] = nhinAnh(anh);
 }
 SO.forEach(([so, anh], i) => {
   const n = i + 1;
@@ -67,6 +95,11 @@ for (const [id, [am, tu]] of Object.entries(CHU)) {
   CAU[`ten_chu_${id}`] = `Đây là chữ ${am}! ${hoa(am)}, ${tu}!`;
   CAU[`hoi_chu_${id}`] = `Chữ ${am} đâu nhỉ? Bé chạm vào chữ ${am} nào!`;
   CAU[`doc_chu_${id}`] = `${hoa(am)}!`;
+}
+for (const [id, [ten, , keu]] of Object.entries(VAT)) {
+  CAU[`ten_${id}`] = `Đây là ${ten}!${keu ? ` ${keu}` : ''}`;
+  CAU[`hoi_${id}`] = `${hoa(ten)} đâu nhỉ? Bé chạm vào ${ten} nào!`;
+  CAU[`doc_${id}`] = `${hoa(ten)}!`;
 }
 CAU.doc_chu_i = 'Y!'; // 'I!' bị đọc thành "ai" kiểu tiếng Anh
 
@@ -83,13 +116,22 @@ const CAU_ANH = {
   e_moxe: "Let's meet some vehicles!",
   e_moso: "Let's count!",
   e_moabc: "Let's learn the letters!",
+  e_mohinh: "Let's learn the shapes!",
+  e_momau: "Let's learn the colors!",
+  e_movat: "Let's meet some animals!",
+  e_moqua: "Let's meet some fruits!",
   e_dodi: 'Now, can you find them for me?',
   e_timso: 'Now, can you find the numbers?',
   e_timabc: 'Now, can you find the letters?',
+  e_timnao: 'Now, can you find them for me?',
+  e_monghe: "Let's listen to the vehicles!",
+  e_timnghe: 'Now, listen and find the vehicle!',
+  e_hoinghe: 'Listen! Which one is it?',
   e_khen1: "Yes! That's right!",
   e_khen2: 'Great job! You did it!',
   e_khen3: 'Wow! You found it!',
   e_khen4: 'Awesome! Well done!',
+  e_xonghet: 'Hooray! You found them all! Great job!',
   e_doctheo1: 'Say it with me!',
   e_doctheo2: 'Can you say it?',
   e_docgioi: 'Good job!',
@@ -103,9 +145,16 @@ const CAU_ANH = {
   e_nho_tam: "It's bath time! Splash, splash! Let's get nice and clean!",
   e_nho_ngu: "It's bedtime! Let's brush our teeth and go to sleep. Good night. Sweet dreams!",
 };
-const hoiAnh = ten => `Where's ${ten}? Can you touch ${ten}?`;
+const hoiAnh = (ten, cham = ten) => `Where's ${ten}? Can you touch ${cham}?`;
 for (const [id, [, anh]] of Object.entries(XE)) CAU_ANH[`e_hoi_${id}`] = hoiAnh(`the ${anh.toLowerCase()}`);
 SO.forEach(([, anh], i) => { CAU_ANH[`e_hoi_so${i + 1}`] = hoiAnh(`number ${anh.toLowerCase()}`); });
+for (const [id, [, anh]] of Object.entries(VAT)) {
+  const ten = anh.toLowerCase(), mau = id.startsWith('mau_');
+  CAU_ANH[`en_${id}`] = `${anh}!`;
+  CAU_ANH[`enc_${id}`] = mau || id === 'qua_nho' ? `Look! ${anh}!` : nhinAnh(anh);
+  CAU_ANH[`e_hoi_${id}`] = mau ? hoiAnh(`the color ${ten}`, ten) : hoiAnh(`the ${ten}`);
+}
+CAU_ANH.e_hoi_qua_nho = 'Where are the grapes? Can you touch the grapes?';
 for (const [id, [, tu]] of Object.entries(ABC)) {
   const chu = id.toUpperCase();
   CAU_ANH[`e_ten_abc_${id}`] = `This is ${chu}! ${chu}, ${tu}!`;

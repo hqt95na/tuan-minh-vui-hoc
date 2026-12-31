@@ -1,5 +1,6 @@
 // Luồng chung của các trò: giới thiệu → đố → ăn mừng.
 // Một trò gồm: id, tiengAnh (có kèm tiếng Anh ở chế độ tiếng Việt), chiaBo(), the(id) → { ten, phu, svg, svgDay }, keu(id), anh[], loi { mo, tim, xong }, dem(cho, id, el)?
+// Muốn khác luồng chung thì thêm: gioiThieu(cho, tro, ids)?, hoi(id)? thay câu hỏi, khenXong(cho, id, el)? thay phần đọc theo.
 // Giọng cần có cho mỗi id: ten_, hoi_, và enc_ + en_ (trò có tiếng Anh) hoặc doc_ (trò tiếng Việt).
 let khiCham = null;
 
@@ -78,7 +79,7 @@ async function motVong(cho, tro, ids, dich, soThe, thu) {
   await cho(chayVao(els));
   for (let imLang = 0; ;) {
     const cham = new Promise(r => khiCham = r);
-    const het = noi('hoi_' + dich).then(() => sleep(6000)).then(() => null);
+    const het = (tro.hoi ? tro.hoi(dich) : noi('hoi_' + dich)).then(() => sleep(6000)).then(() => null);
     let el = await cho(Promise.race([cham, het]));
     if (!el) {
       nhay(dung);
@@ -88,7 +89,7 @@ async function motVong(cho, tro, ids, dich, soThe, thu) {
     if (el === dung) break;
     if (el.classList.contains('mo')) continue;
     khiCham = null;
-    lac(el); im(); tro.keu(el.dataset.id); await cho(sleep(700));
+    lac(el); im(); tro.keu(el.dataset.id); await cho(sleep(tro.hoi ? 2000 : 700));
     await cho(noi('ten_' + el.dataset.id));
     el.classList.add('mo');
   }
@@ -102,9 +103,13 @@ async function motVong(cho, tro, ids, dich, soThe, thu) {
   dung.firstChild.innerHTML = tro.the(dich).svgDay || tro.the(dich).svg;
   await cho(sleep(500)); chimDau(thu);
   await cho(noi('khen' + (thu % 4 + 1)));
-  await nhacLai(cho, tro, dich, dung.firstChild);
-  if (thu < ids.length) await moiDocTheo(cho, tro, dich, thu);
-  nhay(dung.firstChild); giauTen(); tro.keu(dich); await cho(chayDi(dung, giua));
+  if (tro.khenXong) await tro.khenXong(cho, dich, dung.firstChild);
+  else {
+    await nhacLai(cho, tro, dich, dung.firstChild);
+    if (thu < ids.length) await moiDocTheo(cho, tro, dich, thu);
+    tro.keu(dich);
+  }
+  nhay(dung.firstChild); giauTen(); await cho(chayDi(dung, giua));
 }
 
 async function dieuHanh(cho, tro, ids) {
@@ -121,7 +126,7 @@ async function dieuHanh(cho, tro, ids) {
 async function choiTroDo(cho, tro) {
   const ids = boTiepTheo(tro);
   await cho(noi(tro.loi.mo));
-  await gioiThieu(cho, tro, ids);
+  await (tro.gioiThieu ?? gioiThieu)(cho, tro, ids);
   await cho(noi(tro.loi.tim));
   const thuTu = [...tron(ids).map(id => [id, 2]), ...tron(ids).slice(0, 4).map(id => [id, 3])];
   veChim(thuTu.length);

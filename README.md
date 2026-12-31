@@ -11,13 +11,22 @@ Trang web học mà chơi cho bé 2–3 tuổi. Bé tự chơi được, không 
 | Các loại xe | 12 xe quen thuộc ở Việt Nam, kèm tên tiếng Anh | Cùng 12 xe, hoàn toàn bằng tiếng Anh |
 | Con số | 1–10, đếm từng vật thành tiếng, kèm tiếng Anh | 1–10, hoàn toàn bằng tiếng Anh |
 | Chữ cái | 29 chữ, đọc theo âm mầm non (bờ, cờ…) | A–Z |
+| Hình khối | 8 hình: tròn, vuông, tam giác… | Cùng 8 hình |
+| Màu sắc | 10 màu | Cùng 10 màu |
+| Con vật | 12 con vật, kèm tiếng kêu | Cùng 12 con vật |
+| Trái cây | 12 loại quả | Cùng 12 loại quả |
+| Nghe đoán xe | Nghe còi, chuông, tiếng máy rồi tìm đúng xe | Cùng 12 xe |
 
-Mỗi lượt gồm 3–5 thẻ: làm quen, đọc theo cô, rồi trả lời câu đố. Chạm nhầm thì không bị chê, cô gọi tên hình đó và mời bé thử lại. Hết lượt, cô nhắc bé đi học, đi chơi, ăn cơm, đi tắm hoặc đi ngủ tùy theo giờ trên máy.
+Mỗi lượt gồm 3–5 thẻ: làm quen, đọc theo cô, rồi trả lời câu đố. Chạm nhầm thì không bị chê, cô gọi tên hình đó và mời bé thử lại. Hết giờ học, cô nhắc bé đi học, đi chơi, ăn cơm, đi tắm hoặc đi ngủ tùy theo giờ trên máy.
+
+### Chỉnh thời gian học
+
+Mỗi lần học mặc định 10 phút, gồm nhiều lượt nối tiếp nhau. Muốn đổi, ở màn chọn trò **giữ nút bánh răng 2 giây** rồi chọn 5, 10, 15 hoặc 20 phút. Hết giờ, bé chơi nốt lượt đang dở rồi cô mới nhắc nghỉ.
 
 ## Cài lên iPad, chơi không cần mạng
 
 1. Mở link trên bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính**.
-2. Khi còn mạng, mở game từ icon vừa thêm và chờ góc dưới bên trái hiện **"Đã sẵn sàng chơi không cần mạng"** (tải khoảng 20 MB).
+2. Khi còn mạng, mở game từ icon vừa thêm và chờ góc dưới bên trái hiện **"Đã sẵn sàng chơi không cần mạng"** (tải khoảng 35 MB).
 
 Từ đó mất mạng vẫn chơi được. Khi có bản mới, game tự tải ngầm lúc mở có mạng và dùng từ lần mở sau.
 
@@ -46,7 +55,7 @@ Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài
 
 ### Thêm trò mới
 
-1. Ở bản chung, viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
+1. Ở bản chung: trò dạng "một thẻ một hình" thì thêm vào `js/game-the.js`. Trò khác thì viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
 2. Thêm thẻ `<script>` vào `index.html` và một dòng vào danh sách `TRO` trong `js/main.js`.
 3. Thêm các file mới vào danh sách `FILE` trong `sw.js`, nếu không thì trò mới không chơi được khi mất mạng.
 4. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.

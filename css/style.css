@@ -50,14 +50,17 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:-6px;border-rad
 #co svg{display:block;width:100%;height:100%}
 #phao{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #ten span{display:block}
+#loa{pointer-events:auto}
+#loa svg{display:block;height:clamp(76px,17vmin,150px)}
+#loa:focus-visible{outline-offset:4px}
 #ten .phu{font-size:.72em;color:var(--sun);opacity:0}
 #ten.doc span:last-child{animation:doc .65s ease-in-out infinite alternate}
 @keyframes doc{to{scale:1.18}}
-#menu{position:fixed;inset:42% 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vmin;padding:5vmin 4vmin 4vmin}
+#menu{position:fixed;inset:42% 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.4vmin;padding:3.4vmin 4vmin 3vmin}
 .tro{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;background:var(--mau);border:6px solid var(--ink);border-radius:26px;padding:3.4vmin 2vmin 1vmin;overflow:hidden}
 .tro::before{content:"";position:absolute;inset:0 0 auto;height:2.6vmin;background:repeating-linear-gradient(90deg,#e8342f 0 26px,#fff 26px 52px)}
 .tro svg{width:100%;height:100%;min-height:0;pointer-events:none}
-.tro b{font-size:clamp(20px,4.6vmin,42px);line-height:1.2;font-weight:800}
+.tro b{font-size:clamp(17px,3.6vmin,34px);line-height:1.2;font-weight:800}
 #nho{position:fixed;inset:0}
 #nho svg{position:absolute;inset:0;width:100%;height:100%}
 #nho h2{position:absolute;inset:max(64px,8%) 0 auto;margin:0;text-align:center;font-size:clamp(40px,10vmin,100px);line-height:1.1;font-weight:800;color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
@@ -70,8 +73,22 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:-6px;border-rad
 [data-man=menu] #be{left:0;right:0;margin:auto}
 body:not([data-man=mo]) #ghichu,body:not([data-man=mo],[data-man=menu]) #co,body:not([data-man=mo],[data-man=menu]) #mo,
 body:not([data-man=menu]) #menu,body:not([data-man=nho]) #nho,body:is([data-man=mo],[data-man=menu]) #nha{display:none}
+body:not([data-man=menu]) #caidat{display:none}
+#caidat{position:relative}
+#caidat::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:5px solid var(--sun);opacity:0;transform:scale(.6)}
+#caidat.giu::before{opacity:1;transform:none;transition:transform 2s linear}
+#caidat span{position:absolute;top:56px;right:0;padding:6px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;z-index:1}
+#bang{width:min(560px,92vw);padding:min(24px,3vh) 24px;border:6px solid var(--ink);border-radius:28px;background:#fff;color:var(--ink);text-align:center}
+#bang::backdrop{background:#23303b99}
+#bang h2{margin:0;font-size:30px;line-height:1.2;font-weight:800}
+#bang p{margin:min(8px,1vh) 0 min(20px,3vh);font-size:17px;line-height:1.4;font-weight:600}
+#bang div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#bang div button{padding:10px 0;border:4px solid #cfd8de;border-radius:18px;font-size:17px;line-height:1.1;font-weight:600}
+#bang div b{display:block;font-size:34px;font-weight:800}
+#bang div button[aria-pressed=true]{border-color:var(--ink);background:var(--sun)}
+#dong{margin-top:min(20px,3vh);padding:8px 36px;border-radius:18px;background:var(--ink);color:#fff;font-size:20px;font-weight:800}
 @media(orientation:portrait){
-  #menu{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+  #menu{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
   #duong{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--cot),minmax(0,1fr))}
   #mung{height:23vh}
   #duong[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}

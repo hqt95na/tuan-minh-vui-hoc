@@ -7,6 +7,7 @@ export const CAU_RIENG = {
   xong: 'Hoan hô! Tuấn Minh tìm được hết các bạn xe rồi! Con giỏi quá đi!',
   xongso: 'Hoan hô! Tuấn Minh tìm được hết các số rồi! Con giỏi quá đi!',
   xongchu: 'Hoan hô! Tuấn Minh tìm được hết các chữ rồi! Con giỏi quá đi!',
+  xonghet: 'Hoan hô! Tuấn Minh tìm được hết rồi! Con giỏi quá đi!',
   doctheo1: 'Tuấn Minh đọc theo cô nào!',
   nho_hoc: 'Đến giờ đi học rồi! Tuấn Minh chuẩn bị đi học nhé! Đi học thật vui nha con!',
   nho_choi: 'Mình nghỉ mắt một chút nhé! Tuấn Minh ra ngoài chơi với ba mẹ nào!',
@@ -20,6 +21,7 @@ export const CAU_RIENG = {
   e_xong: 'Hooray! You found all the vehicles! Great job, Tuấn Minh!',
   e_xongso: 'Hooray! You found all the numbers! Great job, Tuấn Minh!',
   e_xongabc: 'Hooray! You found all the letters! Great job, Tuấn Minh!',
+  e_xonghet: 'Hooray! You found them all! Great job, Tuấn Minh!',
 };
 
 // Dặn thêm cách phát âm cho các câu tiếng Anh (e_) ở trên.
