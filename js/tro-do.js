@@ -1,6 +1,6 @@
 // Luồng chung của các trò: giới thiệu → đố → ăn mừng.
 // Một trò gồm: id, tiengAnh (có kèm tiếng Anh ở chế độ tiếng Việt), chiaBo(), the(id) → { ten, phu, svg, svgDay }, keu(id), anh[], loi { mo, tim, xong }, dem(cho, id, el)?
-// Muốn khác luồng chung thì thêm: gioiThieu(cho, tro, ids)?, hoi(id)? thay câu hỏi, khenXong(cho, id, el)? thay phần đọc theo.
+// Muốn khác luồng chung thì thêm: gioiThieu(cho, tro, ids)?, hoi(id)? thay câu hỏi, khenXong(cho, id, el)? thay phần nhắc lại tên sau khi đúng.
 // Giọng cần có cho mỗi id: ten_, hoi_, và enc_ + en_ (trò có tiếng Anh) hoặc doc_ (trò tiếng Việt).
 let khiCham = null;
 
@@ -42,8 +42,7 @@ async function nhacLai(cho, tro, id, el, vuaGioiThieu) {
   await cho(sleep(500));
   if (kemTiengAnh(tro)) { nhay(el); chip(); hienDongHai(); await cho(sleep(450)); }
   await cho(noi(mot + id));
-  await cho(sleep(450));
-  await cho(noi(hai + id));
+  if (vuaGioiThieu) { await cho(sleep(450)); await cho(noi(hai + id)); }
   await cho(sleep(300));
 }
 async function moiDocTheo(cho, tro, id, lan) {
@@ -106,7 +105,6 @@ async function motVong(cho, tro, ids, dich, soThe, thu) {
   if (tro.khenXong) await tro.khenXong(cho, dich, dung.firstChild);
   else {
     await nhacLai(cho, tro, dich, dung.firstChild);
-    if (thu < ids.length) await moiDocTheo(cho, tro, dich, thu);
     tro.keu(dich);
   }
   nhay(dung.firstChild); giauTen(); await cho(chayDi(dung, giua));
