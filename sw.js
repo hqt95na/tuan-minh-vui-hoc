@@ -1,7 +1,8 @@
 // Lưu sẵn cả game để chơi không cần mạng. Thêm file mới vào game thì thêm vào danh sách này.
+importScripts('js/rieng.js');
 const FILE = ['./', 'manifest.webmanifest', 'css/style.css', 'voice.js', 'voice-en.js',
-  ...['chung', 'ngon-ngu', 'xe', 'am-thanh', 'canh', 'hinh-so', 'hinh-chu-1', 'hinh-chu-2', 'hinh-abc', 'tro-do', 'game-xe', 'game-so', 'game-chu', 'game-abc', 'main'].map(f => `js/${f}.js`),
-  ...['bay', 'bien', 'cuoi', 'dung', 'mu', 'vay', 'xedap'].map(f => `anh/be-${f}.webp`),
+  ...['rieng', 'chung', 'ngon-ngu', 'xe', 'am-thanh', 'canh', 'hinh-so', 'hinh-chu-1', 'hinh-chu-2', 'hinh-abc', 'tro-do', 'game-xe', 'game-so', 'game-chu', 'game-abc', 'main'].map(f => `js/${f}.js`),
+  ...Object.values(RIENG.anh),
   ...['latin', 'latin-ext', 'vietnamese'].map(f => `font/baloo2-${f}.woff2`),
   'icon/icon-180.png', 'icon/icon-512.png'];
 const moKho = () => caches.open('be-vui-hoc');

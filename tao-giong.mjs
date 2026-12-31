@@ -18,36 +18,36 @@ const CHU = {
   a: ['a', 'cái áo'], aw: ['á', 'ăn cơm'], aa: ['ớ', 'ấm trà'], b: ['bờ', 'quả bóng'], c: ['cờ', 'con cá'], d: ['dờ', 'dưa hấu'],
   dd: ['đờ', 'đèn bàn'], e: ['e', 'em bé'], ee: ['ê', 'con ếch'], g: ['gờ', 'con gà'], h: ['hờ', 'bông hoa'], i: ['i', 'viên bi'],
   k: ['ca', 'que kem'], l: ['lờ', 'lá cây'], m: ['mờ', 'con mèo'], n: ['nờ', 'cây nấm'], o: ['o', 'con ong'], oo: ['ô', 'ô tô'],
-  ow: ['ơ', 'quả ớt'], p: ['pờ', 'đèn pin'], q: ['quờ', 'cái quạt'], r: ['rờ', 'con rùa'], s: ['sờ', 'ngôi sao'], t: ['tờ', 'Tuấn Minh'],
+  ow: ['ơ', 'quả ớt'], p: ['pờ', 'đèn pin'], q: ['quờ', 'cái quạt'], r: ['rờ', 'con rùa'], s: ['sờ', 'ngôi sao'], t: ['tờ', 'quả táo'],
   u: ['u', 'đôi ủng'], uw: ['ư', 'sư tử'], v: ['vờ', 'con voi'], x: ['xờ', 'xe đạp'], y: ['y dài', 'cái yếm'],
 };
 
 const hoa = s => s[0].toUpperCase() + s.slice(1);
 
 const CAU = {
-  chao: 'Chào Tuấn Minh! Con muốn chơi trò gì nào?',
+  chao: 'Chào bé yêu! Con muốn chơi trò gì nào?',
   moxe: 'Mình cùng gặp các bạn xe nhé!',
   moso: 'Mình cùng đếm số nhé!',
   mochu: 'Mình cùng làm quen với chữ cái nhé!',
   dodi: 'Bây giờ, bé tìm xe giúp cô nhé!',
   timso: 'Bây giờ, bé tìm số giúp cô nhé!',
   timchu: 'Bây giờ, bé tìm chữ giúp cô nhé!',
-  khen1: 'Đúng rồi! Tuấn Minh giỏi quá!',
-  khen2: 'Hoan hô Tuấn Minh! Con tìm đúng rồi!',
+  khen1: 'Đúng rồi! Con giỏi quá!',
+  khen2: 'Hoan hô! Con tìm đúng rồi!',
   khen3: 'A, đúng rồi! Tuyệt vời!',
-  khen4: 'Giỏi quá, Tuấn Minh ơi!',
-  xong: 'Hoan hô! Tuấn Minh tìm được hết các bạn xe rồi! Con giỏi quá đi!',
-  xongso: 'Hoan hô! Tuấn Minh tìm được hết các số rồi! Con giỏi quá đi!',
-  xongchu: 'Hoan hô! Tuấn Minh tìm được hết các chữ rồi! Con giỏi quá đi!',
-  doctheo1: 'Tuấn Minh đọc theo cô nào!',
+  khen4: 'Giỏi quá, bé ơi!',
+  xong: 'Hoan hô! Con tìm được hết các bạn xe rồi! Giỏi quá đi!',
+  xongso: 'Hoan hô! Con tìm được hết các số rồi! Giỏi quá đi!',
+  xongchu: 'Hoan hô! Con tìm được hết các chữ rồi! Giỏi quá đi!',
+  doctheo1: 'Con đọc theo cô nào!',
   doctheo2: 'Con đọc lại cùng cô nhé!',
   docgioi: 'Giỏi lắm!',
-  nho_hoc: 'Đến giờ đi học rồi! Tuấn Minh chuẩn bị đi học nhé! Đi học thật vui nha con!',
-  nho_choi: 'Mình nghỉ mắt một chút nhé! Tuấn Minh ra ngoài chơi với ba mẹ nào!',
-  nho_an: 'Đến giờ ăn cơm rồi! Tuấn Minh đi rửa tay rồi ăn cơm thật ngoan nhé!',
-  nho_ngutrua: 'Đến giờ ngủ trưa rồi! Tuấn Minh cất máy rồi đi ngủ trưa nhé!',
-  nho_tam: 'Đến giờ tắm rồi! Tuấn Minh đi tắm cho thơm tho, sạch sẽ nhé!',
-  nho_ngu: 'Tối rồi! Tuấn Minh đi đánh răng rồi đi ngủ nhé! Chúc con ngủ ngon!',
+  nho_hoc: 'Đến giờ đi học rồi! Con chuẩn bị đi học nào! Đi học thật vui nhé!',
+  nho_choi: 'Mình nghỉ mắt một chút nhé! Con ra ngoài chơi với bố mẹ nào!',
+  nho_an: 'Đến giờ ăn cơm rồi! Con đi rửa tay rồi ăn cơm thật ngoan nhé!',
+  nho_ngutrua: 'Đến giờ ngủ trưa rồi! Con nghỉ chơi rồi đi ngủ trưa nhé!',
+  nho_tam: 'Đến giờ tắm rồi! Con đi tắm cho thơm tho, sạch sẽ nhé!',
+  nho_ngu: 'Tối rồi! Con đi đánh răng rồi đi ngủ nhé! Chúc con ngủ ngon!',
 };
 for (const [id, [ten, anh]] of Object.entries(XE)) {
   CAU[`ten_${id}`] = `Đây là ${ten}!`;
@@ -79,7 +79,7 @@ const ABC = {
 };
 
 const CAU_ANH = {
-  e_chao: 'Hello, Tuấn Minh! What do you want to play?',
+  e_chao: 'Hello! What do you want to play?',
   e_moxe: "Let's meet some vehicles!",
   e_moso: "Let's count!",
   e_moabc: "Let's learn the letters!",
@@ -87,15 +87,15 @@ const CAU_ANH = {
   e_timso: 'Now, can you find the numbers?',
   e_timabc: 'Now, can you find the letters?',
   e_khen1: "Yes! That's right!",
-  e_khen2: 'Great job, Tuấn Minh!',
+  e_khen2: 'Great job! You did it!',
   e_khen3: 'Wow! You found it!',
   e_khen4: 'Awesome! Well done!',
   e_doctheo1: 'Say it with me!',
   e_doctheo2: 'Can you say it?',
   e_docgioi: 'Good job!',
-  e_xong: 'Hooray! You found all the vehicles! Great job, Tuấn Minh!',
-  e_xongso: 'Hooray! You found all the numbers! Great job, Tuấn Minh!',
-  e_xongabc: 'Hooray! You found all the letters! Great job, Tuấn Minh!',
+  e_xong: 'Hooray! You found all the vehicles! Great job!',
+  e_xongso: 'Hooray! You found all the numbers! Great job!',
+  e_xongabc: 'Hooray! You found all the letters! Great job!',
   e_nho_hoc: "It's time for school! Let's get ready. Have fun at school!",
   e_nho_choi: "Let's rest our eyes. It's time to go outside and play!",
   e_nho_an: "It's time to eat! Let's wash our hands first. Yummy!",
@@ -112,6 +112,12 @@ for (const [id, [, tu]] of Object.entries(ABC)) {
   CAU_ANH[`e_hoi_abc_${id}`] = hoiAnh(`the letter ${chu}`);
   CAU_ANH[`e_doc_abc_${id}`] = `${chu}!`;
 }
+
+// Bản riêng cho một bé: đặt giong-rieng.mjs cạnh file này, export CAU_RIENG (id -> câu thay thế)
+// và KIEU_RIENG (dặn thêm cách phát âm cho các câu e_ được thay).
+const fileRieng = new URL('giong-rieng.mjs', import.meta.url);
+const { CAU_RIENG, KIEU_RIENG } = existsSync(fileRieng) ? await import(fileRieng) : { CAU_RIENG: {}, KIEU_RIENG: '' };
+for (const [id, cau] of Object.entries(CAU_RIENG)) (id in CAU ? CAU : CAU_ANH)[id] = cau;
 
 const KIEU = 'Bạn là cô giáo mầm non người Việt, nói tiếng Việt chuẩn tự nhiên với bé 2 tuổi. ' +
   'Giọng ấm áp, vui tươi, hào hứng, nói chậm rãi, phát âm tròn vành rõ chữ, đúng thanh điệu. Chỉ đọc đúng câu được đưa.';
@@ -139,7 +145,7 @@ const kieuAbc = id => {
 const kieuE = id => id === 'e_nho_ngu' ? KIEU_E_NGU
   : id.includes('_abc_') ? kieuAbc(id)
   : id === 'e_hoi_xichlo' ? `${KIEU_E} "Cyclo" is pronounced SIGH-kloh.`
-  : CAU_ANH[id].includes('Tuấn Minh') ? `${KIEU_E} "Tuấn Minh" is a Vietnamese boy's name: pronounce it the natural Vietnamese way, "Tuấn" (twun, rising tone) "Minh" (ming, level tone).`
+  : id in CAU_RIENG ? `${KIEU_E} ${KIEU_RIENG}`
   : KIEU_E;
 const kieu = id => id.startsWith('e_') ? kieuE(id)
   : id === 'nho_ngu' ? KIEU_NGU

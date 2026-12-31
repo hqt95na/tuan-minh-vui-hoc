@@ -1,7 +1,7 @@
 const TRO_XE = {
   id: 'xe', tiengAnh: true,
   loi: { mo: 'moxe', tim: 'dodi', xong: 'xong' },
-  anh: ['anh/be-vay.webp', 'anh/be-xedap.webp', 'anh/be-bay.webp', 'anh/be-cuoi.webp'],
+  anh: [RIENG.anh.vay, RIENG.anh.xedap, RIENG.anh.bay, RIENG.anh.cuoi],
   the: id => ({ ...(ngonNgu === 'en' ? { ten: XE[id].en } : { ten: XE[id].ten, phu: XE[id].en }), svg: XE[id].svg }),
   keu: id => keu(id),
   // 3 bộ, mỗi bộ 4 xe; xe dễ nhầm nhau (cùng nhóm) luôn nằm ở các bộ khác nhau

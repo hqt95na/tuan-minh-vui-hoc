@@ -44,7 +44,7 @@ const XE = {
       <rect x="8" y="28" width="284" height="142" rx="20" fill="#23a455"/>
       <path d="M8 128H292V150Q292 170 272 170H28Q8 170 8 150Z" fill="#ffd23f"/><rect x="8" y="122" width="284" height="8" fill="#fff"/>
       <rect x="70" y="16" width="120" height="14" rx="6" fill="#1a7d40"/>
-      ${[24, 74, 124].map((x, i) => `<rect x="${x}" y="50" width="42" height="48" rx="8" fill="#d3f3fb"/>${i === 1 ? `<svg x="${x}" y="50" width="42" height="48" viewBox="98 -14 188 215"><image href="anh/be-vay.webp" width="420" height="652"/></svg>` : `<circle cx="${x + 21}" cy="80" r="11" fill="#f3c09a"/><path d="M${x + 7} 98Q${x + 21} 82 ${x + 35} 98Z" fill="${i ? '#ff9f1c' : '#ff5d8f'}"/><path d="M${x + 10} 79Q${x + 21} 60 ${x + 32} 79Z" fill="#33261f"/>`}`).join('')}
+      ${[24, 74, 124].map((x, i) => `<rect x="${x}" y="50" width="42" height="48" rx="8" fill="#d3f3fb"/>${i === 1 ? `<svg x="${x}" y="50" width="42" height="48" viewBox="${RIENG.cuaSoXe.khung}"><image href="${RIENG.anh.vay}" width="${RIENG.cuaSoXe.rong}" height="${RIENG.cuaSoXe.cao}"/></svg>` : `<circle cx="${x + 21}" cy="80" r="11" fill="#f3c09a"/><path d="M${x + 7} 98Q${x + 21} 82 ${x + 35} 98Z" fill="${i ? '#ff9f1c' : '#ff5d8f'}"/><path d="M${x + 10} 79Q${x + 21} 60 ${x + 32} 79Z" fill="#33261f"/>`}`).join('')}
       <rect x="178" y="48" width="50" height="116" rx="7" fill="#1a7d40"/><rect x="183" y="54" width="18" height="104" rx="4" fill="#d3f3fb"/><rect x="205" y="54" width="18" height="104" rx="4" fill="#d3f3fb"/>
       <path d="M238 50H278Q288 50 288 62V104H238Z" fill="#d3f3fb"/>
       <rect x="236" y="32" width="50" height="14" rx="4" fill="#23303b"/><path d="M243 39h34" stroke="#ff9f1c" stroke-width="5" stroke-dasharray="7 4"/>

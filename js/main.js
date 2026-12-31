@@ -30,7 +30,7 @@ function gioNao(d = new Date()) {
 }
 
 async function nhacNhoCuoi(cho, viec = gioNao()) {
-  const c = CANH[viec], caNguoi = c.be.includes('be-dung'); // ảnh nửa người phải sát mép dưới để giấu vết cắt
+  const c = CANH[viec], caNguoi = c.be === RIENG.anh.dung; // ảnh nửa người phải sát mép dưới để giấu vết cắt
   $('nho').style.background = c.nen;
   $('nho').innerHTML = `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${c.svg}<image href="${c.be}" x="320" y="${caNguoi ? 420 : 450}" width="370" height="350" preserveAspectRatio="xMidYMax meet"/></svg><h2>${ngonNgu === 'en' ? LOI_NHAC_ANH[viec] : c.chu}</h2>`;
   manNaoDangMo('nho');
@@ -118,5 +118,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListe
   choiOffline = true; veGhiChu();
 });
 
+document.title = RIENG.ten; $('be').src = $('mung').src = RIENG.anh.vay;
 vePho(); chonNgonNgu(ngonNgu);
 xepThe(TRO_XE, ['xemay', 'xedap', 'xebuyt', 'xecuuhoa']);

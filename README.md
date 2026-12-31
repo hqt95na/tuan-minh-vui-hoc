@@ -2,7 +2,7 @@
 
 Trang web học mà chơi cho bé 2–3 tuổi. Bé tự chơi được, không cần biết đọc: cô giáo hỏi bằng giọng nói, bé chạm vào hình để trả lời.
 
-**Chơi ngay: https://hqt95na.github.io/be-vui-hoc/**
+**Chơi ngay: https://hqt95na.github.io/tuan-minh-vui-hoc/**
 
 ## Các trò chơi
 
@@ -40,9 +40,13 @@ Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài
 | `font/` | Font Baloo 2 (giấy phép OFL) |
 | `voice.js`, `voice-en.js` | Giọng nói đã đóng gói, sinh ra từ `giong/` |
 
+### Bản chung và bản riêng
+
+Đây là bản riêng của gia đình. Trò chơi được viết ở bản chung ([be-vui-hoc](https://github.com/hqt95na/be-vui-hoc), thư mục nằm cạnh), sau đó chạy `./dong-bo.sh` để chép sang đây. Phần riêng gồm `js/rieng.js`, `giong-rieng.mjs`, `anh/`, `icon/` và `manifest.webmanifest`.
+
 ### Thêm trò mới
 
-1. Viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
+1. Ở bản chung, viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
 2. Thêm thẻ `<script>` vào `index.html` và một dòng vào danh sách `TRO` trong `js/main.js`.
 3. Thêm các file mới vào danh sách `FILE` trong `sw.js`, nếu không thì trò mới không chơi được khi mất mạng.
 4. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.

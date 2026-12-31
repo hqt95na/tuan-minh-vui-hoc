@@ -24,7 +24,7 @@ const CANH = (() => {
   const rao = (x, n) => Array.from({ length: n }, (_, i) => `<path d="M${x + i * 40} 690V604l14-16 14 16v86Z" fill="${['#ff5d8f', '#ffd23f', '#1f7ae0', '#ff9f1c'][i % 4]}"/>`).join('');
 
   return {
-    hoc: { chu: 'Đi học thôi!', be: 'anh/be-dung.webp', nen: '#bfeaf5', svg: `
+    hoc: { chu: 'Đi học thôi!', be: RIENG.anh.dung, nen: '#bfeaf5', svg: `
       ${matTroi(250, 340, 1)}${may(420, 330, .7)}${may(1010, 300, .9)}
       <path d="M0 610Q300 560 600 600T1200 590V800H0Z" fill="#8fd694"/>
       ${cay(170, 640, 1.1)}${cay(1080, 640, 1.1)}
@@ -44,7 +44,7 @@ const CANH = (() => {
       <rect x="656" y="692" width="92" height="54" rx="14" fill="#ffd23f"/><path d="M658 708H746" stroke="#b98500" stroke-width="5"/><rect x="694" y="702" width="16" height="16" rx="5" fill="#fff"/>
       ${sao(702, 640, 17, '#fff')}` },
 
-    choi: { chu: 'Ra ngoài chơi nào!', be: 'anh/be-bien.webp', nen: '#9fe0ee', svg: `
+    choi: { chu: 'Ra ngoài chơi nào!', be: RIENG.anh.bien, nen: '#9fe0ee', svg: `
       ${may(300, 320, 1)}${may(930, 300, .9)}${matTroi(630, 340, .85)}
       <path d="M0 590Q260 490 560 580T1200 540V800H0Z" fill="#a9dfa0"/>
       ${cay(180, 640, 1.2)}${cay(1070, 630, 1.25)}${cay(360, 610, .75)}
@@ -57,7 +57,7 @@ const CANH = (() => {
       <ellipse cx="716" cy="764" rx="50" ry="9" fill="#5fae66"/><g><circle cx="716" cy="716" r="48" fill="#fff"/><path d="M716 668A48 48 0 0 1 757.6 692L716 716ZM757.6 740A48 48 0 0 1 716 764L716 716ZM674.4 740A48 48 0 0 1 674.4 692L716 716Z" fill="#ff5d8f"/><path d="M757.6 692A48 48 0 0 1 757.6 740L716 716Z" fill="#1f7ae0"/><circle cx="716" cy="716" r="11" fill="#ffd23f"/></g>
       ${[[250, 730], [330, 770], [930, 750], [1010, 700]].map(([x, y], i) => `<g fill="${i % 2 ? '#fff' : '#ff5d8f'}"><circle cx="${x - 11}" cy="${y}" r="10"/><circle cx="${x + 11}" cy="${y}" r="10"/><circle cx="${x}" cy="${y - 11}" r="10"/><circle cx="${x}" cy="${y + 11}" r="10"/></g><circle cx="${x}" cy="${y}" r="8" fill="#ffd23f"/>`).join('')}` },
 
-    an: { chu: 'Ăn cơm thôi!', be: 'anh/be-vay.webp', nen: '#ffeccb', svg: `
+    an: { chu: 'Ăn cơm thôi!', be: RIENG.anh.vay, nen: '#ffeccb', svg: `
       <path d="M0 640H1200V800H0Z" fill="#e6b980"/><path d="M0 632H1200V648H0Z" fill="#fff"/>
       <rect x="170" y="290" width="190" height="210" rx="16" fill="#bfeaf5" stroke="#fff" stroke-width="16"/><path d="M265 296V494M176 395H354" stroke="#fff" stroke-width="10"/>
       <path d="M620 440H800" stroke="#c98a52" stroke-width="14" stroke-linecap="round"/>
@@ -76,7 +76,7 @@ const CANH = (() => {
       <path d="M608 584H744Q742 646 702 652H650Q610 646 608 584Z" fill="#1f7ae0"/><path d="M613 606Q676 622 739 606" fill="none" stroke="#fff" stroke-width="7"/>
       <path d="M776 644H856" stroke="#8a96a0" stroke-width="9" stroke-linecap="round"/><ellipse cx="766" cy="643" rx="25" ry="14" fill="#aab5bd"/><ellipse cx="764" cy="641" rx="16" ry="8" fill="#dfe6ea"/>` },
 
-    ngutrua: { chu: 'Ngủ trưa nào!', be: 'anh/be-vay.webp', nen: '#d9efe3', svg: `
+    ngutrua: { chu: 'Ngủ trưa nào!', be: RIENG.anh.vay, nen: '#d9efe3', svg: `
       <path d="M0 660H1200V800H0Z" fill="#e2c39a"/><path d="M0 652H1200V666H0Z" fill="#fff"/>
       <rect x="610" y="300" width="180" height="190" rx="12" fill="#bfeaf5" stroke="#fff" stroke-width="14"/>
       <circle cx="736" cy="352" r="24" fill="#ffd23f"/>${may(696, 420, .5)}<path d="M700 304V486" stroke="#fff" stroke-width="9"/>
@@ -87,7 +87,7 @@ const CANH = (() => {
       ${giuong('#c98a52', '#7cc7e8', '#a06a38', goi + dat(704, 532, .78, gauNgoi))}
       <path d="M822 652a10 10 0 1 1 0 .1M884 640a10 10 0 1 1 0 .1M856 672a10 10 0 1 1 0 .1" fill="#fff"/>` },
 
-    tam: { chu: 'Đi tắm nào!', be: 'anh/be-vay.webp', nen: '#c8eef6', svg: `
+    tam: { chu: 'Đi tắm nào!', be: RIENG.anh.vay, nen: '#c8eef6', svg: `
       <path d="M0 330H1200M0 430H1200M0 530H1200M0 630H1200${Array.from({ length: 12 }, (_, i) => `M${i * 100 + 50} 230V660`).join('')}M0 230H1200" stroke="#fff" stroke-width="5" opacity=".7"/>
       <path d="M0 660H1200V800H0Z" fill="#8fcbd9"/><path d="M0 652H1200V666H0Z" fill="#fff"/>
       <rect x="200" y="310" width="150" height="180" rx="70" fill="#eafaff" stroke="#fff" stroke-width="14"/><path d="M240 420 300 350M268 440 312 388" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
@@ -101,7 +101,7 @@ const CANH = (() => {
       <path d="M632 636H928Q926 748 846 748H714Q634 748 632 636Z" fill="#fff"/><path d="M660 690Q672 726 714 728H800" fill="none" stroke="#dcecf1" stroke-width="10" stroke-linecap="round"/><rect x="614" y="622" width="332" height="26" rx="13" fill="#1f7ae0"/>
       <g class="troi" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="5"><circle cx="640" cy="540" r="17"/><circle cx="768" cy="522" r="13"/><circle cx="800" cy="480" r="20"/><circle cx="970" cy="520" r="22"/><circle cx="380" cy="560" r="18"/></g>` },
 
-    ngu: { chu: 'Đi ngủ nào!', be: 'anh/be-vay.webp', nen: '#1f2f5c', svg: `
+    ngu: { chu: 'Đi ngủ nào!', be: RIENG.anh.vay, nen: '#1f2f5c', svg: `
       <path d="M0 660H1200V800H0Z" fill="#16234a"/>
       <circle cx="704" cy="378" r="66" fill="#2d4179"/><path class="troi" d="M716 326A52 52 0 1 0 756 398 44 44 0 0 1 716 326Z" fill="#ffe58a"/>
       ${[[610, 300, 11], [770, 320, 13], [628, 430, 9], [782, 460, 9], [470, 350, 12], [240, 300, 14], [330, 430, 10], [150, 470, 11], [900, 290, 12], [860, 420, 10], [1010, 370, 14], [1090, 500, 10]].map(([x, y, r], i) => i % 2 ? sao(x, y, r) : `<g class="nhapnhay">${sao(x, y, r)}</g>`).join('')}

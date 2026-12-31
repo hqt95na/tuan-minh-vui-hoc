@@ -1,6 +1,6 @@
 const HINH_CHU = {
   ...HINH_CHU_1, ...HINH_CHU_2,
-  t: '<svg width="200" height="200" viewBox="0 0 420 420"><image href="anh/be-vay.webp" width="420" height="652"/></svg>',
+  t: RIENG.chuT?.hinh ?? `<svg width="200" height="200" viewBox="0 0 100 100">${HINH_SO[5]}</svg>`,
   x: `<svg y="31" width="200" height="138" viewBox="0 0 300 206">${XE.xedap.svg}</svg>`,
   oo: `<svg y="31" width="200" height="138" viewBox="0 0 300 206">${XE.oto.svg}</svg>`,
 };
@@ -8,7 +8,7 @@ const CHU = {
   a: ['a', 'cái áo'], aw: ['ă', 'ăn cơm'], aa: ['â', 'ấm trà'], b: ['b', 'quả bóng'], c: ['c', 'con cá'], d: ['d', 'dưa hấu'],
   dd: ['đ', 'đèn bàn'], e: ['e', 'em bé'], ee: ['ê', 'con ếch'], g: ['g', 'con gà'], h: ['h', 'bông hoa'], i: ['i', 'viên bi'],
   k: ['k', 'que kem'], l: ['l', 'lá cây'], m: ['m', 'con mèo'], n: ['n', 'cây nấm'], o: ['o', 'con ong'], oo: ['ô', 'ô tô'],
-  ow: ['ơ', 'quả ớt'], p: ['p', 'đèn pin'], q: ['q', 'cái quạt'], r: ['r', 'con rùa'], s: ['s', 'ngôi sao'], t: ['t', 'Tuấn Minh'],
+  ow: ['ơ', 'quả ớt'], p: ['p', 'đèn pin'], q: ['q', 'cái quạt'], r: ['r', 'con rùa'], s: ['s', 'ngôi sao'], t: ['t', RIENG.chuT?.vat ?? 'quả táo'],
   u: ['u', 'đôi ủng'], uw: ['ư', 'sư tử'], v: ['v', 'con voi'], x: ['x', 'xe đạp'], y: ['y', 'cái yếm'],
 };
 
@@ -24,9 +24,9 @@ function theChu(chu, vat, hinh, thu) {
 const TRO_CHU = {
   id: 'chu', tiengAnh: false,
   loi: { mo: 'mochu', tim: 'timchu', xong: 'xongchu' },
-  anh: ['anh/be-mu.webp', 'anh/be-cuoi.webp', 'anh/be-bay.webp'],
+  anh: [RIENG.anh.mu, RIENG.anh.cuoi, RIENG.anh.bay],
   the(id) { const ma = id.slice(4), [chu, vat] = CHU[ma]; return theChu(chu, vat, HINH_CHU[ma], Object.keys(CHU).indexOf(ma)); },
   keu() { [79, 84, 88].forEach((m, i) => not(hz(m), ctx.currentTime + i * .08, .35, { loai: 'triangle', to: .4 })); },
-  // Bộ đầu có T và M trong tên bé; chữ trông hoặc nghe giống nhau (o/ô/ơ/q, d/đ/r, i/y...) nằm khác bộ
+  // Chữ trông hoặc nghe giống nhau (o/ô/ơ/q, d/đ/r, i/y...) nằm khác bộ
   chiaBo: () => ['t a m o', 'b c i x', 'e h u g', 'dd n oo r', 'aa l uw k', 'ee p ow v', 'd aw q s y'].map(b => b.split(' ').map(c => 'chu_' + c)),
 };

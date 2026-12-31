@@ -19,7 +19,7 @@ function theSo(n) {
 const TRO_SO = {
   id: 'so', tiengAnh: true,
   loi: { mo: 'moso', tim: 'timso', xong: 'xongso' },
-  anh: ['anh/be-bay.webp', 'anh/be-vay.webp', 'anh/be-cuoi.webp'],
+  anh: [RIENG.anh.bay, RIENG.anh.vay, RIENG.anh.cuoi],
   the(id) { const n = +id.slice(2); return { ...(ngonNgu === 'en' ? { ten: ANH_SO[n - 1] } : { ten: `Số ${TEN_SO[n - 1]}`, phu: ANH_SO[n - 1] }), svg: theSo(n) }; },
   keu(id) { for (let i = 0; i < +id.slice(2); i++) not(hz(67 + [0, 2, 4, 7, 9][i % 5] + 12 * (i / 5 | 0)), ctx.currentTime + i * .09, .3, { loai: 'triangle' }); },
   chiaBo: () => [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10]].map(b => b.map(n => 'so' + n)),

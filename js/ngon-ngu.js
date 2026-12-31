@@ -31,7 +31,7 @@ async function doiNgonNgu(ma) {
   try { localStorage.setItem('ngon-ngu', ma); } catch { /* như trên */ }
   document.documentElement.lang = ma;
   document.querySelectorAll('#co button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ma === ma));
-  document.querySelector('#mo h1').textContent = ma === 'en' ? 'Play with Tuấn Minh' : 'Tuấn Minh vui học';
+  document.querySelector('#mo h1').textContent = ma === 'en' ? RIENG.tenAnh : RIENG.ten;
   veGhiChu();
   veMenu();
   if (ma === 'en') await taiGiongAnh();
